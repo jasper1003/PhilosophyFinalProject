@@ -291,13 +291,14 @@ screen navigation():
         if main_menu:
 
             textbutton _("開始") action Start()
-            textbutton _("章節跳轉") action ShowMenu("chapter_select")
 
         else:
 
             textbutton _("歷史") action ShowMenu("history")
 
             textbutton _("儲存") action ShowMenu("save")
+
+        textbutton _("章節跳轉") action ShowMenu("chapter_select")
 
         textbutton _("載入") action ShowMenu("load")
 
@@ -1528,6 +1529,7 @@ screen quick_menu():
             textbutton _("返回") action Rollback()
             textbutton _("略過") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("自動") action Preference("auto-forward", "toggle")
+            textbutton _("章節") action ShowMenu('chapter_select')
             textbutton _("選單") action ShowMenu()
 
 

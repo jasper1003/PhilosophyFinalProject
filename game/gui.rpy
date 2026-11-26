@@ -55,13 +55,13 @@ define gui.interface_text_color = '#ffffff'
 ## 字形和字形大小 #####################################################################
 
 ## 對話文字字型
-define gui.text_font = "font.ttc"
+define gui.text_font = "SourceHanSansLite.ttf"
 
 ## 角色名稱字型
-define gui.name_text_font = "font.ttc"
+define gui.name_text_font = "SourceHanSansLite.ttf"
 
 ## 介面按鈕字型
-define gui.interface_text_font = "font.ttc"
+define gui.interface_text_font = "SourceHanSansLite.ttf"
 
 ## 正常對話文字的大小
 define gui.text_size = 26
@@ -85,8 +85,8 @@ define gui.title_text_size = 64
 ## 主選單和遊戲選單 ####################################################################
 
 ## 用於主選單和遊戲選單的影像
-define gui.main_menu_background = "gui/main_menu.png"
-define gui.game_menu_background = "gui/game_menu.png"
+define gui.main_menu_background = "gui/main_menu.webp"
+define gui.game_menu_background = "gui/game_menu.webp"
 
 
 ## 對話 ##########################################################################
