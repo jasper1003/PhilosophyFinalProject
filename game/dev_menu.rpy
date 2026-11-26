@@ -12,13 +12,13 @@ screen chapter_select():
     frame:
         xalign 0.5
         yalign 0.5
-        xsize 1210
-        ysize 660
+        xsize 1228
+        ysize 664
         background Frame(Solid("#111a24d8"), 10, 10)
-        padding (25, 22)
+        padding (22, 20)
 
         vbox:
-            spacing 14
+            spacing 12
 
             ## 頂部標題與說明
             hbox:
@@ -35,31 +35,31 @@ screen chapter_select():
 
             null height 2
 
-            ## 三欄獨立章節佈局（第一、二、三章各自獨立一欄）
+            ## 四欄獨立章節佈局（第一、二、三、四章各自獨立一欄）
             hbox:
-                spacing 20
+                spacing 12
                 xfill True
 
                 ## 第一欄：第一章【開發總監篇】
                 vbox:
-                    xsize 373
+                    xsize 287
                     spacing 8
 
                     frame:
                         xfill True
                         background Solid("#182430")
-                        padding (12, 8)
-                        text "第一章：開發總監篇" size 17 color "#5dade2" bold True
+                        padding (10, 7)
+                        text "第一章：開發總監篇" size 16 color "#5dade2" bold True
 
                     viewport:
-                        xsize 373
-                        ysize 495
+                        xsize 287
+                        ysize 505
                         scrollbars "vertical"
                         mousewheel True
                         draggable True
 
                         vbox:
-                            spacing 8
+                            spacing 7
                             xfill True
 
                             ## 節點 1
@@ -67,66 +67,66 @@ screen chapter_select():
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("start") if main_menu else [Hide("chapter_select"), Jump("start")])
                                 vbox:
-                                    text "▶ 1-1. 序章：休眠甦醒與軌道觀測" size 14 color "#ecf0f1" bold True
-                                    text "穿梭艦低溫解凍、氣態巨行星與翡翠衛星初見、地球危機回憶。" size 12 color "#7f8c8d"
+                                    text "▶ 1-1. 序章：休眠甦醒與軌道觀測" size 13 color "#ecf0f1" bold True
+                                    text "穿梭艦低溫解凍、氣態巨行星初見、地球危機回憶。" size 11 color "#7f8c8d"
 
                             ## 節點 2
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap1_dec1") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap1_dec1")])
                                 vbox:
-                                    text "▶ 1-2. 地面基地：科學家對峙與 90 天通牒" size 14 color "#ecf0f1" bold True
-                                    text "抵達基地停機坪、超導礦石、首席科學家爭執、第一道德決策。" size 12 color "#7f8c8d"
+                                    text "▶ 1-2. 地面基地：科學家對峙與 90 天通牒" size 13 color "#ecf0f1" bold True
+                                    text "抵達基地停機坪、超導礦石、首席科學家爭執與決策一。" size 11 color "#7f8c8d"
 
                             ## 節點 3
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap1_dec2") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap1_dec2")])
                                 vbox:
-                                    text "▶ 1-3. 第 90 天：推土機衝突與最後通牒" size 14 color "#ecf0f1" bold True
-                                    text "推土機推進邊界、上校強硬請戰、殘廢老兵被捕、第二道德決策。" size 12 color "#7f8c8d"
+                                    text "▶ 1-3. 第 90 天：推土機衝突與最後通牒" size 13 color "#ecf0f1" bold True
+                                    text "推土機推進邊界、上校請戰、老兵被捕與決策二。" size 11 color "#7f8c8d"
 
                             ## 節點 4
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap1_summary") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap1_summary")])
                                 vbox:
-                                    text "▶ 1-4. 總監篇結算：選擇歷史紀錄" size 14 color "#f9e79f" bold True
-                                    text "檢視企業開發總監兩個問題的選擇總結面板。" size 12 color "#7f8c8d"
+                                    text "▶ 1-4. 總監篇結算：選擇歷史紀錄" size 13 color "#f9e79f" bold True
+                                    text "檢視企業開發總監兩個問題的選擇總結面板。" size 11 color "#7f8c8d"
 
 
                 ## 第二欄：第二章【退伍士兵篇】
                 vbox:
-                    xsize 373
+                    xsize 287
                     spacing 8
 
                     frame:
                         xfill True
                         background Solid("#182430")
-                        padding (12, 8)
-                        text "第二章：退伍士兵篇" size 17 color "#f5b041" bold True
+                        padding (10, 7)
+                        text "第二章：退伍士兵篇" size 16 color "#f5b041" bold True
 
                     viewport:
-                        xsize 373
-                        ysize 495
+                        xsize 287
+                        ysize 505
                         scrollbars "vertical"
                         mousewheel True
                         draggable True
 
                         vbox:
-                            spacing 8
+                            spacing 7
                             xfill True
 
                             ## 節點 1
@@ -134,121 +134,121 @@ screen chapter_select():
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("chapter2_veteran") if main_menu else [Hide("chapter_select"), Jump("chapter2_veteran")])
                                 vbox:
-                                    text "▶ 2-1. 地球回憶：紙箱葬禮與二十億合約" size 14 color "#ecf0f1" bold True
-                                    text "殘疾老兵現狀、孿生哥哥遇害與火化、財團律師上門簽約。" size 12 color "#7f8c8d"
+                                    text "▶ 2-1. 地球回憶：紙箱葬禮與二十億合約" size 13 color "#ecf0f1" bold True
+                                    text "殘疾老兵現狀、孿生哥哥遇害與火化、財團簽約。" size 11 color "#7f8c8d"
 
                             ## 節點 2
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_biolab") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_biolab")])
                                 vbox:
-                                    text "▶ 2-2. 生化實驗室：水槽中的人造載體" size 14 color "#ecf0f1" bold True
-                                    text "初抵外星基地、羊水培養槽中沉睡的藍色載體、女科學家冷眼。" size 12 color "#7f8c8d"
+                                    text "▶ 2-2. 生化實驗室：水槽中的人造載體" size 13 color "#ecf0f1" bold True
+                                    text "初抵外星基地、培養槽中沉睡載體、女科學家冷眼。" size 11 color "#7f8c8d"
 
                             ## 節點 3
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_link") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_link")])
                                 vbox:
-                                    text "▶ 2-3. 神經連結：初次奔跑狂喜" size 14 color "#ecf0f1" bold True
-                                    text "躺入全尺寸貝殼連結艙、甦醒於三公尺身軀、衝出機庫日光狂奔。" size 12 color "#7f8c8d"
+                                    text "▶ 2-3. 神經連結：初次奔跑狂喜" size 13 color "#ecf0f1" bold True
+                                    text "躺入連結艙、甦醒於三公尺身軀、衝出機庫狂奔。" size 11 color "#7f8c8d"
 
                             ## 節點 4
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_colonel") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_colonel")])
                                 vbox:
-                                    text "▶ 2-4. 重訓室密會：上校刺探交易抉擇" size 14 color "#ecf0f1" bold True
-                                    text "上校私人召見、雙腿誘惑、成為雙面間諜的第一道德決策。" size 12 color "#7f8c8d"
+                                    text "▶ 2-4. 重訓室密會：上校刺探交易抉擇" size 13 color "#ecf0f1" bold True
+                                    text "上校私人召見、雙腿誘惑、第一道德決策。" size 11 color "#7f8c8d"
 
                             ## 節點 5
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_jungle") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_jungle")])
                                 vbox:
-                                    text "▶ 2-5. 初入翡翠雨林：猛獸遇險與繼承人搭救" size 14 color "#ecf0f1" bold True
-                                    text "重甲巨獸追擊跳崖、暗夜螢光狼群圍困、部族繼承人與純白聖種預兆。" size 12 color "#7f8c8d"
+                                    text "▶ 2-5. 初入翡翠雨林：猛獸遇險與搭救" size 13 color "#ecf0f1" bold True
+                                    text "重甲巨獸追擊跳崖、暗夜圍困、部族繼承人與聖種。" size 11 color "#7f8c8d"
 
                             ## 節點 6
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_hometree") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_hometree")])
                                 vbox:
-                                    text "▶ 2-6. 家園巨木：三個月共生洗禮與懸空山試煉" size 14 color "#ecf0f1" bold True
-                                    text "巨木審判、學習森林之道、夜間雙面情報煎熬、駕馭高空掠翼獸。" size 12 color "#7f8c8d"
+                                    text "▶ 2-6. 家園巨木：共生洗禮與懸空山試煉" size 13 color "#ecf0f1" bold True
+                                    text "巨木審判、學習森林之道、情報煎熬與掠翼獸試煉。" size 11 color "#7f8c8d"
 
                             ## 節點 7
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_betrayal_crisis") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_betrayal_crisis")])
                                 vbox:
-                                    text "▶ 2-7. 第 90 天：推土機浩劫與間諜真相敗露" size 14 color "#ecf0f1" bold True
-                                    text "推土機碾碎聖林、老兵砸毀鏡頭、向部族坦承間諜身分、強制斷開被捕。" size 12 color "#7f8c8d"
+                                    text "▶ 2-7. 第 90 天：推土機浩劫與真相敗露" size 13 color "#ecf0f1" bold True
+                                    text "推土機碾碎聖林、砸毀鏡頭、坦承身分與被捕。" size 11 color "#7f8c8d"
 
                             ## 節點 8
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_final_decision") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_final_decision")])
                                 vbox:
-                                    text "▶ 2-8. 最後一小時：決意叛變與第二道德決策" size 14 color "#ecf0f1" bold True
-                                    text "上校最後威逼利誘、重返巨木撤離警告、決意叛變的底層倫理動機。" size 12 color "#7f8c8d"
+                                    text "▶ 2-8. 最後一小時：決意叛變與決策二" size 13 color "#ecf0f1" bold True
+                                    text "上校威逼利誘、重返巨木警告、底層倫理動機。" size 11 color "#7f8c8d"
 
                             ## 節點 9
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap2_summary") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap2_summary")])
                                 vbox:
-                                    text "▶ 2-9. 老兵篇結算：道德動機歷史紀錄" size 14 color "#f9e79f" bold True
-                                    text "檢視退伍士兵兩個道德問題的選擇與底層動機總結面板。" size 12 color "#7f8c8d"
+                                    text "▶ 2-9. 老兵篇結算：道德動機歷史紀錄" size 13 color "#f9e79f" bold True
+                                    text "檢視退伍士兵兩個問題的選擇總結面板。" size 11 color "#7f8c8d"
 
 
                 ## 第三欄：第三章【原住民公主篇】
                 vbox:
-                    xsize 373
+                    xsize 287
                     spacing 8
 
                     frame:
                         xfill True
                         background Solid("#182430")
-                        padding (12, 8)
-                        text "第三章：原住民公主篇" size 17 color "#7dcea0" bold True
+                        padding (10, 7)
+                        text "第三章：原住民公主篇" size 16 color "#7dcea0" bold True
 
                     viewport:
-                        xsize 373
-                        ysize 495
+                        xsize 287
+                        ysize 505
                         scrollbars "vertical"
                         mousewheel True
                         draggable True
 
                         vbox:
-                            spacing 8
+                            spacing 7
                             xfill True
 
                             ## 節點 3-1
@@ -256,55 +256,133 @@ screen chapter_select():
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap3_act1") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap3_act1")])
                                 vbox:
-                                    text "▶ 3-1. 第一幕：森林的警訊（選擇一）" size 14 color "#ecf0f1" bold True
-                                    text "巡視森林邊緣、發現人類越界開採、面對擴大開採的第一抉擇。" size 12 color "#7f8c8d"
+                                    text "▶ 3-1. 第一幕：森林的警訊（選擇一）" size 13 color "#ecf0f1" bold True
+                                    text "巡視森林邊緣、發現人類越界開採與第一抉擇。" size 11 color "#7f8c8d"
 
                             ## 節點 3-2
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap3_act2") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap3_act2")])
                                 vbox:
-                                    text "▶ 3-2. 第二幕：領導者的孤獨" size 14 color "#ecf0f1" bold True
-                                    text "部落夜晚分歧、與父親（酋長）對談勇氣與等待的實踐智慧。" size 12 color "#7f8c8d"
+                                    text "▶ 3-2. 第二幕：領導者的孤獨" size 13 color "#ecf0f1" bold True
+                                    text "部落夜晚分歧、與酋長對談勇氣與等待的實踐智慧。" size 11 color "#7f8c8d"
 
                             ## 節點 3-3
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap3_act3") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap3_act3")])
                                 vbox:
-                                    text "▶ 3-3. 第三幕：最後的談判（選擇二）" size 14 color "#ecf0f1" bold True
-                                    text "森林與基地交界處、人類代表提出三項條件協議、第二抉擇。" size 12 color "#7f8c8d"
+                                    text "▶ 3-3. 第三幕：最後的談判（選擇二）" size 13 color "#ecf0f1" bold True
+                                    text "交界處談判、人類提出三項條件協議與第二抉擇。" size 11 color "#7f8c8d"
 
                             ## 節點 3-4
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap3_act4") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap3_act4")])
                                 vbox:
-                                    text "▶ 3-4. 第四幕：勇氣的真正意義" size 14 color "#ecf0f1" bold True
-                                    text "部落高處遠眺森林、與退伍士兵對話、體悟承擔代價的領導者勇氣。" size 12 color "#7f8c8d"
+                                    text "▶ 3-4. 第四幕：勇氣的真正意義" size 13 color "#ecf0f1" bold True
+                                    text "遠眺森林、與退伍士兵對談、體悟承擔代價的勇氣。" size 11 color "#7f8c8d"
 
                             ## 節點 3-5
                             button:
                                 xfill True
                                 background Solid("#141e28")
                                 hover_background Solid("#243342")
-                                padding (10, 8)
+                                padding (9, 7)
                                 action (Start("dev_jump_chap3_summary") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap3_summary")])
                                 vbox:
-                                    text "▶ 3-5. 公主篇結算：選擇歷史紀錄" size 14 color "#f9e79f" bold True
-                                    text "檢視原住民公主兩個問題的選擇歷史紀錄面板。" size 12 color "#7f8c8d"
+                                    text "▶ 3-5. 公主篇結算：選擇歷史紀錄" size 13 color "#f9e79f" bold True
+                                    text "檢視原住民公主兩個問題的選擇歷史紀錄面板。" size 11 color "#7f8c8d"
+
+
+                ## 第四欄：第四章【部落青年篇】
+                vbox:
+                    xsize 287
+                    spacing 8
+
+                    frame:
+                        xfill True
+                        background Solid("#182430")
+                        padding (10, 7)
+                        text "第四章：部落青年篇" size 16 color "#edbb99" bold True
+
+                    viewport:
+                        xsize 287
+                        ysize 505
+                        scrollbars "vertical"
+                        mousewheel True
+                        draggable True
+
+                        vbox:
+                            spacing 7
+                            xfill True
+
+                            ## 節點 4-1
+                            button:
+                                xfill True
+                                background Solid("#141e28")
+                                hover_background Solid("#243342")
+                                padding (9, 7)
+                                action (Start("dev_jump_chap4_act1") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap4_act1")])
+                                vbox:
+                                    text "▶ 4-1. 第一幕：不一樣的未來（選擇一）" size 13 color "#ecf0f1" bold True
+                                    text "妹妹病重缺藥、人類提出醫療換基地與第一抉擇。" size 11 color "#7f8c8d"
+
+                            ## 節點 4-2
+                            button:
+                                xfill True
+                                background Solid("#141e28")
+                                hover_background Solid("#243342")
+                                padding (9, 7)
+                                action (Start("dev_jump_chap4_act2") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap4_act2")])
+                                vbox:
+                                    text "▶ 4-2. 第二幕：長者的質疑" size 13 color "#ecf0f1" bold True
+                                    text "傍晚議事場所、長者與青年辯論傳統與現實困境。" size 11 color "#7f8c8d"
+
+                            ## 節點 4-3
+                            button:
+                                xfill True
+                                background Solid("#141e28")
+                                hover_background Solid("#243342")
+                                padding (9, 7)
+                                action (Start("dev_jump_chap4_act3") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap4_act3")])
+                                vbox:
+                                    text "▶ 4-3. 第三幕：族人的不同聲音（選擇二）" size 13 color "#ecf0f1" bold True
+                                    text "部落聚會意見分歧、表態立場與第二道德抉擇。" size 11 color "#7f8c8d"
+
+                            ## 節點 4-4
+                            button:
+                                xfill True
+                                background Solid("#141e28")
+                                hover_background Solid("#243342")
+                                padding (9, 7)
+                                action (Start("dev_jump_chap4_act4") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap4_act4")])
+                                vbox:
+                                    text "▶ 4-4. 第四幕：真正的代價" size 13 color "#ecf0f1" bold True
+                                    text "林緣夜晚面對結果、與妹妹對話展望未來的選擇。" size 11 color "#7f8c8d"
+
+                            ## 節點 4-5
+                            button:
+                                xfill True
+                                background Solid("#141e28")
+                                hover_background Solid("#243342")
+                                padding (9, 7)
+                                action (Start("dev_jump_chap4_summary") if main_menu else [Hide("chapter_select"), Jump("dev_jump_chap4_summary")])
+                                vbox:
+                                    text "▶ 4-5. 青年篇結算：選擇歷史紀錄" size 13 color "#f9e79f" bold True
+                                    text "檢視部落青年兩個問題的選擇歷史紀錄面板。" size 11 color "#7f8c8d"
 
 
 ## ==============================================================================

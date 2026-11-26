@@ -26,6 +26,13 @@ define clan_member = Character("另一名族人", color="#a3e4d7")
 define chief = Character("酋長", color="#f5b041")
 define human_rep = Character("人類代表", color="#85c1e9", image="c")
 
+# 第四章：部落青年篇角色與配角定義
+define youth = Character("部落青年", color="#edbb99", image="n")
+define elder = Character("長者", color="#a9cce3", image="elder")
+define clan_a = Character("族人 A", color="#a3e4d7")
+define clan_b = Character("族人 B", color="#f5b041")
+define sister = Character("妹妹", color="#f8c471")
+
 # ==========================================
 # 立繪與頭像設定（像素銳利化、表情與服裝差分）
 # ==========================================
@@ -51,6 +58,7 @@ image side sa urgent = Transform("images/char_sa.png", zoom=0.18, nearest=True, 
 
 image side p = Transform("images/char_p.png", zoom=0.18, nearest=True, xpos=10, yalign=1.0)
 image side n = Transform("images/char_n.png", zoom=0.18, nearest=True, xpos=10, yalign=1.0)
+image side elder = Transform("images/char_elder.png", zoom=0.18, nearest=True, xpos=10, yalign=1.0)
 
 image side q = Transform("images/char_q.png", zoom=0.18, nearest=True, xpos=10, yalign=1.0)
 image side q gym = Transform("images/char_q_gym.png", zoom=0.18, nearest=True, xpos=10, yalign=1.0)
@@ -81,6 +89,7 @@ image char sa urgent = Transform("images/char_sa.png", zoom=0.48, nearest=True)
 
 image char p = Transform("images/char_p.png", zoom=0.48, nearest=True)
 image char n = Transform("images/char_n.png", zoom=0.48, nearest=True)
+image char elder = Transform("images/char_elder.png", zoom=0.48, nearest=True)
 
 image char q = Transform("images/char_q.png", zoom=0.48, nearest=True)
 image char q gym = Transform("images/char_q_gym.png", zoom=0.48, nearest=True)
@@ -112,6 +121,9 @@ image bg cremation_contract = "images/bg_cremation_contract.png"
 image bg thanator_chase = "images/bg_thanator_chase.png"
 image bg woodsprites_night = "images/bg_woodsprites_night.png"
 image bg ikran_flight = "images/bg_ikran_flight.png"
+image bg tribe_morning = "images/bg_tribe_morning.png"
+image bg council_dusk = "images/bg_council_dusk.png"
+image bg border_night = "images/bg_border_night.png"
 
 # 道德動機記錄變數（用於各角色章節總結與遊戲終局的鏡像對比反詰）
 default c_motive = "（尚未進行此抉擇）"
@@ -138,6 +150,14 @@ default p_choice1_quote = ""
 default p_motive2 = "（尚未進行此抉擇）"
 default p_motive2_type = ""
 default p_choice2_quote = ""
+
+# 第四章：部落青年選擇記錄變數
+default y_motive1 = "（尚未進行此抉擇）"
+default y_motive1_type = ""
+default y_choice1_quote = ""
+default y_motive2 = "（尚未進行此抉擇）"
+default y_motive2_type = ""
+default y_choice2_quote = ""
 
 label start:
 
@@ -1003,6 +1023,188 @@ label dev_jump_chap3_summary:
     )
 
     "【第三章：原住民公主篇結束】"
+
+    jump chapter4_youth
+
+# ==============================================================================
+# 第四章：部落青年篇——傳統與現實的兩難
+# ==============================================================================
+label chapter4_youth:
+
+    scene black
+    with fade
+
+    ## --------------------------------------------------------------------------
+    ## 第一幕：不一樣的未來
+    ## 場景：部落清晨（由 bg tribe_morning 視覺呈現）
+    ## --------------------------------------------------------------------------
+label dev_jump_chap4_act1:
+    scene bg tribe_morning
+    with fade
+
+    show char n at left
+    with dissolve
+
+    "青年的妹妹最近生病高燒不退，部落的藥草與長者醫術始終無法提供有效的治療。"
+
+    "正當青年整理狩獵工具時，一名曾經與人類接觸過的族人趕來帶來消息：人類願意提供醫療設備、藥品與生活物資，但條件是部落必須允許他們在森林邊緣設立研究與開採基地。"
+
+    clan_a "「他們說，只要我們同意合作，就能帶來治療疾病的方法。這或許能救更多族人。」"
+
+    clan_b "「你相信那些人嗎？他們今天說要合作，明天就可能奪走我們的家園。」"
+
+    youth "「可是，如果我們什麼都不做，妹妹又該怎麼辦？」"
+
+    menu:
+        "選擇一：你認為應該如何看待人類提出的合作？"
+
+        "A. 應該接受合作，族人的生命與健康更重要。":
+            $ y_motive1_type = "accept"
+            $ y_motive1 = "應該接受合作，以族人的生命與健康為重"
+            $ y_choice1_quote = "「A. 應該接受合作，族人的生命與健康更重要。」"
+            clan_a "「沒錯，活下去比什麼都重要。至少不能眼睜睜看著病痛奪走家人。」"
+            clan_b "「你太天真了……只希望到時候我們還守得住這片林子。」"
+
+        "B. 應該拒絕合作，不能為了眼前利益犧牲家園。":
+            $ y_motive1_type = "reject"
+            $ y_motive1 = "應該拒絕合作，堅守家園不被利益交換"
+            $ y_choice1_quote = "「B. 應該拒絕合作，不能為了眼前利益犧牲家園。」"
+            clan_b "「說得好。一旦讓機器踏進林緣，就再也趕不走了。」"
+            clan_a "「可是……你妹妹的病，難道就只能等嗎？」"
+
+        "C. 應該先了解合作條件，不能太快相信或拒絕。":
+            $ y_motive1_type = "cautious"
+            $ y_motive1 = "應該先釐清合作條件，審慎權衡再作決定"
+            $ y_choice1_quote = "「C. 應該先了解合作條件，不能太快相信或拒絕。」"
+            clan_a "「如果能先弄清楚人類真正想要什麼，或許還有轉圜空間。」"
+            clan_b "「小心點，在人類的文字與合約面前，我們從來不佔優勢。」"
+
+    hide char n
+    with dissolve
+
+    ## --------------------------------------------------------------------------
+    ## 第二幕：長者的質疑
+    ## 場景：部落議事場所，傍晚（由 bg council_dusk 視覺呈現）
+    ## --------------------------------------------------------------------------
+label dev_jump_chap4_act2:
+    scene bg council_dusk
+    with fade
+
+    show char n at left
+    show char elder at right
+    with dissolve
+
+    if y_motive1_type == "accept":
+        "部落長者聽聞青年傾向接受人類的合作提議，神色凝重地將他喚至議事火壇旁。"
+    elif y_motive1_type == "reject":
+        "儘管青年嘴上主張拒絕人類，長者仍看出他眼底對妹妹病情的焦灼，將他喚至議事火壇旁。"
+    else:
+        "部落長者得知青年正在權衡與人類合作的可能，傍晚時分將他喚至議事火壇旁。"
+
+    elder "「我們的祖先教導我們，森林不是可以任意取用的東西。你知道這片土地對我們意味著什麼嗎？」"
+
+    youth "「我知道。可是我們也不能假裝族人沒有需要。妹妹生病了，其他孩子也可能需要治療。」"
+
+    elder "「如果我們為了得到一些物資，就讓人類進入森林，你確定他們會遵守承諾嗎？」"
+
+    youth "「那如果我們什麼都不改變，眼睜睜看著族人受苦，這就是守護傳統嗎？」"
+
+    "長者沉默了一會兒，火光在他滿是歲月刻痕的臉上明滅。"
+
+    elder "「傳統不是只教我們如何生活，也教我們為什麼要這樣生活。但我也不能替你決定，你應該怎麼看待未來。」"
+
+    hide char elder
+    hide char n
+    with dissolve
+
+    ## --------------------------------------------------------------------------
+    ## 第三幕：族人的不同聲音
+    ## 場景：部落聚會（由 bg hometree_interior 視覺呈現）
+    ## --------------------------------------------------------------------------
+label dev_jump_chap4_act3:
+    scene bg hometree_interior
+    with fade
+
+    show char n at left
+    with dissolve
+
+    "部落聚會上，族人們圍繞是否接受人類合作展開激烈爭論——有人要求堅守傳統拒絕人類進入，有人主張引進醫療與科技改善生活，也有人擔憂一旦讓步，人類便會逐步掌控部落的資源。"
+
+    if y_motive1_type == "accept":
+        "不少曾聽見他主張救人優先的族人將目光投向青年，等待他再次表態。"
+    elif y_motive1_type == "reject":
+        "幾位重視傳統的獵手點頭附和著青年早先的反對立場，但求醫派的目光依然灼人。"
+    else:
+        "族人們爭論不休，紛紛要求態度審慎的青年在眾人面前給出明確立場。"
+
+    menu:
+        "選擇二：如果你能影響部落的決定，你會怎麼做？"
+
+        "A. 堅決反對合作，要求族人共同守護傳統領域。":
+            $ y_motive2_type = "oppose"
+            $ y_motive2 = "堅決反對合作，優先守護傳統領域"
+            $ y_choice2_quote = "「A. 堅決反對合作，要求族人共同守護傳統領域。」"
+
+        "B. 支持合作，讓部落有機會獲得醫療與科技資源。":
+            $ y_motive2_type = "support"
+            $ y_motive2 = "支持合作，爭取醫療與科技資源拯救族人"
+            $ y_choice2_quote = "「B. 支持合作，讓部落有機會獲得醫療與科技資源。」"
+
+        "C. 提出有限度的合作，但必須由部落共同決定條件。":
+            $ y_motive2_type = "limited"
+            $ y_motive2 = "主張有限度合作，並由部落主導協議條件"
+            $ y_choice2_quote = "「C. 提出有限度的合作，但必須由部落共同決定條件。」"
+
+    hide char n
+    with dissolve
+
+    ## --------------------------------------------------------------------------
+    ## 第四幕：真正的代價
+    ## 場景：森林邊緣，夜晚（由 bg border_night 視覺呈現）
+    ## --------------------------------------------------------------------------
+label dev_jump_chap4_act4:
+    scene bg border_night
+    with fade
+
+    if y_motive2_type == "support":
+        "不久後，人類的設備進駐森林邊界。雖然換來了急需的藥品與設備，青年卻在夜巡時發現，人類正試圖擴大原本約定的開採範圍。"
+    elif y_motive2_type == "oppose":
+        "部落回絕了合作條件，林緣外仍看得到人類設施試探性的探照燈影。青年守住了祖先的疆界，然而回到營地時，妹妹的病情依然沒有好轉。"
+    else:
+        "部落與人類簽下有限度合作的協議，研究與開採機械仍在夜色下進駐林緣。很快地，人類與部落對條文界線的不同解釋，開始引發新的摩擦。"
+
+    show char n at left
+    with dissolve
+
+    "無論當初如何選擇，站在邊界線上的青年都必須再次承擔這份抉擇的重量。"
+
+    sister "「哥哥，你覺得我們以後還能像以前一樣生活嗎？」"
+
+    youth "「我不知道。但我希望我們能有選擇未來的機會。」"
+
+    hide char n
+    with dissolve
+
+    scene black
+    with fade
+
+label dev_jump_chap4_summary:
+    scene black
+    with dissolve
+
+    call screen moral_summary_card(
+        chapter_title="第四章：部落青年篇",
+        char_name="部落青年",
+        char_color="#edbb99",
+        char_img="images/char_n.png",
+        records=[
+            ("第一問題：你認為應該如何看待人類提出的合作？", y_motive1, y_choice1_quote),
+            ("第二問題：如果你能影響部落的決定，你會怎麼做？", y_motive2, y_choice2_quote)
+        ],
+        final_action=None
+    )
+
+    "【第四章：部落青年篇結束】"
 
     return
 
