@@ -180,4 +180,15 @@ label dev_jump_chap4_summary:
 
     "【第四章：部落青年篇結束】"
 
+    jump game_final_summary
+
+# ==============================================================================
+# 遊戲終局總結：回溯玩家歷史以來做過的所有決定
+# ==============================================================================
+label game_final_summary:
+    scene black
+    with fade
+
+    call screen final_game_summary
+
     return

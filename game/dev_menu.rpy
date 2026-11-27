@@ -35,8 +35,45 @@ init python:
             ("dev_jump_chap4_act3", "▶ 4-3. 第三幕：族人的不同聲音（選擇二）", "部落聚會意見分歧、表態立場與第二道德抉擇。", False),
             ("dev_jump_chap4_act4", "▶ 4-4. 第四幕：真正的代價", "林緣夜晚面對結果、與妹妹對話展望未來的選擇。", False),
             ("dev_jump_chap4_summary", "▶ 4-5. 青年篇結算：選擇歷史紀錄", "檢視部落青年兩個問題的選擇歷史紀錄面板。", True),
+            ("game_final_summary", "▶ 4-6. 終局總結：全程歷史抉擇回顧", "回溯第一至第四章玩家做過的所有決定。", True),
         )),
     )
+
+    ## 全遊戲總結畫面各章資料結構：(章節標題, 角色名稱, 主題色, 頭像路徑, ((問題標題, 對應 store 變數名), ...))
+    FULL_HISTORY_META = (
+        ("第一章：企業開發總監篇", "企業開發總監", "#5dade2", "images/char_c.webp", (
+            ("第一問題：給予九十天外交緩衝期並確立期滿強制開採", "c_choice1_quote"),
+            ("第二問題：推土機衝突後批准空襲前最後一小時撤離通牒", "c_choice2_quote"),
+        )),
+        ("第二章：退伍士兵篇", "退伍士兵", "#f5b041", "images/char_ma.webp", (
+            ("第一問題：面對上校的雙腿修復交易，答應配合潛入部族刺探情報", "m_choice1_quote"),
+            ("第二問題：巨木毀滅前夕，決意背棄雙腿契約與部族並肩死戰", "m_choice2_quote"),
+        )),
+        ("第三章：原住民公主篇", "原住民公主", "#7dcea0", "images/char_p.webp", (
+            ("第一問題：面對人類擴大開採，你會怎麼做？", "p_choice1_quote"),
+            ("第二問題：你會如何回應人類的協議？", "p_choice2_quote"),
+        )),
+        ("第四章：部落青年篇", "部落青年", "#edbb99", "images/char_n.webp", (
+            ("第一問題：你認為應該如何看待人類提出的合作？", "y_choice1_quote"),
+            ("第二問題：如果你能影響部落的決定，你會怎麼做？", "y_choice2_quote"),
+        )),
+    )
+
+    def build_full_history_snapshot(store_obj):
+        """組裝一至四章所有抉擇紀錄與已完成題數統計。"""
+        chapters = []
+        completed = 0
+        total = 0
+        for chap_title, char_name, char_color, char_img, q_defs in FULL_HISTORY_META:
+            items = []
+            for q_title, var_name in q_defs:
+                total += 1
+                chosen_text = getattr(store_obj, var_name, "")
+                if chosen_text:
+                    completed += 1
+                items.append((q_title, chosen_text))
+            chapters.append((chap_title, char_name, char_color, char_img, items))
+        return chapters, completed, total
 
 
 screen chapter_select():
@@ -191,3 +228,119 @@ screen moral_summary_card(chapter_title, char_name, char_color, char_img, record
                 padding (36, 12)
                 action Return()
                 text "確認選擇歷史紀錄，繼續劇情" size 20 color "#ecf0f1" bold True
+
+
+## ==============================================================================
+## 全遊戲終局總結：回溯玩家第一至第四章的所有歷史決定
+## ==============================================================================
+screen final_game_summary():
+    modal True
+    predict False
+
+    $ _history_chapters, _done_cnt, _total_cnt = build_full_history_snapshot(store)
+
+    ## 全螢幕深藍夜空背景
+    add Solid("#05080ef5")
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize 1120
+        ysize 664
+        background Frame(Solid("#0e1621f5"), 12, 12)
+        padding (30, 22)
+
+        vbox:
+            spacing 14
+            xfill True
+
+            ## 頂部總結標題與完成進度
+            hbox:
+                xfill True
+                yalign 0.5
+
+                vbox:
+                    spacing 4
+                    text "【PANDORA — 全程歷史抉擇總結】" size 26 color "#64d2ff" bold True
+                    text "回溯你在四個視角章節中，面對潘朵拉與地球存亡所做過的所有決定：" size 15 color "#a0b2c6"
+
+                frame:
+                    xalign 1.0
+                    yalign 0.5
+                    background Solid("#162332")
+                    padding (16, 8)
+                    text "已完成抉擇：[_done_cnt] / [_total_cnt]" size 16 color "#f9e79f" bold True
+
+            frame:
+                xfill True
+                ysize 2
+                background Solid("#24364a")
+
+            ## 四章可捲動歷史回顧卡片清單
+            viewport:
+                xfill True
+                ysize 476
+                scrollbars "vertical"
+                vscrollbar_unscrollable gui.unscrollable
+                mousewheel True
+                draggable True
+
+                vbox:
+                    spacing 14
+                    xfill True
+
+                    for chap_title, char_name, char_color, char_img, q_items in _history_chapters:
+                        frame:
+                            xfill True
+                            background Solid("#131d2a")
+                            padding (18, 14)
+
+                            hbox:
+                                spacing 18
+                                xfill True
+
+                                ## 左側角色縮圖與稱謂
+                                vbox:
+                                    xsize 110
+                                    spacing 6
+                                    yalign 0.5
+                                    frame:
+                                        xalign 0.5
+                                        background Solid("#192636")
+                                        padding (5, 5)
+                                        add Transform(char_img, zoom=0.095, nearest=True)
+                                    text char_name:
+                                        xalign 0.5
+                                        text_align 0.5
+                                        size 14
+                                        color char_color
+                                        bold True
+
+                                ## 右側章節標題與兩道抉擇回顧
+                                vbox:
+                                    spacing 8
+                                    xfill True
+
+                                    text chap_title size 19 color char_color bold True
+
+                                    for q_title, chosen_text in q_items:
+                                        frame:
+                                            xfill True
+                                            background Solid("#0e1621")
+                                            padding (14, 9)
+                                            vbox:
+                                                spacing 4
+                                                text "◆ [q_title]" size 15 color "#85c1e9" bold True
+                                                if chosen_text:
+                                                    text "你的選擇：[chosen_text]" size 16 color "#f9e79f" bold True
+                                                else:
+                                                    text "你的選擇：（尚未進行此抉擇）" size 16 color "#6c7a89"
+
+            ## 底部繼續按鈕
+            button:
+                xalign 0.5
+                background Solid("#1f3a52")
+                hover_background Solid("#2e5678")
+                padding (40, 11)
+                action Return()
+                text "確認所有歷史決定，繼續" size 19 color "#ecf0f1" bold True
