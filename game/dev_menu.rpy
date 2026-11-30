@@ -35,7 +35,7 @@ init python:
             ("dev_jump_chap4_act3", "▶ 4-3. 第三幕：族人的不同聲音（選擇二）", "部落聚會意見分歧、表態立場與第二道德抉擇。", False),
             ("dev_jump_chap4_act4", "▶ 4-4. 第四幕：真正的代價", "林緣夜晚面對結果、與妹妹對話展望未來的選擇。", False),
             ("dev_jump_chap4_summary", "▶ 4-5. 青年篇結算：選擇歷史紀錄", "檢視部落青年兩個問題的選擇歷史紀錄面板。", True),
-            ("game_final_summary", "▶ 4-6. 終局總結：全程歷史抉擇回顧", "回溯第一至第四章玩家做過的所有決定。", True),
+            ("game_final_summary", "▶ 4-6. 終局總結：全程歷史抉擇與結語", "回溯一至四章所有決定並進入終局結語。", True),
         )),
     )
 
@@ -344,3 +344,70 @@ screen final_game_summary():
                 padding (40, 11)
                 action Return()
                 text "確認所有歷史決定，繼續" size 19 color "#ecf0f1" bold True
+
+
+## ==============================================================================
+## 全劇終畫面：為遊戲劃上句號，點按一下即可回到主頁
+## ==============================================================================
+screen game_ending_card():
+    modal True
+    zorder 150
+
+    ## 覆蓋快捷列並呈現潘朵拉軌道靜謐收尾畫面
+    add "images/bg_orbit_view.webp"
+    add Solid("#050a14d4")
+
+    ## 點擊畫面任意處皆可回到主頁
+    button:
+        xfill True
+        yfill True
+        background None
+        action Return()
+
+    vbox:
+        xalign 0.5
+        yalign 0.48
+        spacing 22
+
+        text "P A N D O R A":
+            xalign 0.5
+            size 76
+            color "#ffffff"
+            outlines [(4, "#0088cc55", 0, 0), (2, "#00e1ff88", 0, 0), (1, "#030a14", 2, 2)]
+            bold True
+            kerning 10
+
+        text "— 潘朵拉的道德困境．全劇終 —":
+            xalign 0.5
+            size 22
+            color "#85c1e9"
+            bold True
+
+        null height 10
+
+        frame:
+            xalign 0.5
+            background Solid("#0e1621d8")
+            padding (36, 20)
+            text "「看見自己做決定的方式，才是這場遊戲真正想帶給你的故事。」":
+                xalign 0.5
+                text_align 0.5
+                size 22
+                color "#f9e79f"
+                bold True
+
+        null height 18
+
+        textbutton "點按任意處或此按鈕回到主頁":
+            xalign 0.5
+            background Solid("#1b3348e6")
+            hover_background Solid("#295275")
+            padding (36, 12)
+            text_size 19
+            text_color "#ecf0f1"
+            text_hover_color "#48dbfb"
+            text_bold True
+            action Return()
+
+    key "dismiss" action Return()
+    key "game_menu" action Return()
