@@ -55,13 +55,13 @@ define gui.interface_text_color = '#ffffff'
 ## 字形和字形大小 #####################################################################
 
 ## 對話文字字型
-define gui.text_font = "SourceHanSansLite.ttf"
+define gui.text_font = "SourceHanSerifTCLite.ttf"
 
 ## 角色名稱字型
-define gui.name_text_font = "SourceHanSansLite.ttf"
+define gui.name_text_font = "SourceHanSerifTCLite.ttf"
 
 ## 介面按鈕字型
-define gui.interface_text_font = "SourceHanSansLite.ttf"
+define gui.interface_text_font = "SourceHanSerifTCLite.ttf"
 
 ## 正常對話文字的大小
 define gui.text_size = 26

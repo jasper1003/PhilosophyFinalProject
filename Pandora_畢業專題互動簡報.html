@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【主題未定】哲學系畢業專題發表｜Pandora 潘朵拉的道德困境</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Serif TC"', '"Source Han Serif TC"', '"Songti TC"', '"PMingLiU"', 'serif'],
+          },
+          colors: {
+            ink: '#0f2537',
+            aqua: '#0ea5e9',
+            emeraldDeep: '#059669',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-bright: #f2f8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 12% 18%, #dff6ff 0%, #f4f9ff 42%, #eefbf6 78%, #ffffff 100%);
+      color: #0f2537;
+      font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+    }
+
+    /* 3D 舞台透視環境 */
+    .stage-3d {
+      perspective: 1500px;
+      perspective-origin: 50% 45%;
+      transform-style: preserve-3d;
+    }
+
+    /* 明亮 3D 玻璃卡片與立體陰影 */
+    .card-3d {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 45px -16px rgba(14, 74, 114, 0.14),
+        0 6px 18px -6px rgba(14, 165, 233, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card-3d:hover {
+      box-shadow:
+        0 28px 58px -16px rgba(14, 74, 114, 0.22),
+        0 10px 24px -8px rgba(14, 165, 233, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .card-3d-accent {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(232, 248, 255, 0.88));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(14, 165, 233, 0.26);
+      box-shadow:
+        0 24px 50px -15px rgba(14, 116, 144, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    /* 3D 浮動背景光球層 */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      perspective: 1200px;
+    }
+
+    .orb-3d {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(2px);
+      will-change: transform;
+    }
+
+    .prism-3d {
+      position: absolute;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(186, 230, 253, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 48px rgba(14, 165, 233, 0.12);
+      will-change: transform;
+    }
+
+    /* 幻燈片容器 */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2.2rem 3rem 4.2rem 3rem;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .slide.is-active {
+      display: flex;
+    }
+
+    /* 統計數字等寬數字對齊 */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 鍵盤導覽按鈕清晰焦點外框（依無障礙指引使用 :focus-visible） */
+    :where(button, a):focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        padding: 1.25rem 1.25rem 6.5rem 1.25rem;
+        overflow-y: auto;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- 裝飾性明亮 3D 空間背景層 -->
+  <div class="ambient-layer" aria-hidden="true" id="ambient-layer">
+    <div class="orb-3d w-[480px] h-[480px] -top-28 -left-20 opacity-75"
+         style="background: radial-gradient(circle at 35% 35%, #bae6fd, #e0f2fe 55%, transparent 75%);"></div>
+    <div class="orb-3d w-[520px] h-[520px] -bottom-32 -right-24 opacity-75"
+         style="background: radial-gradient(circle at 40% 40%, #a7f3d0, #d1fae5 55%, transparent 75%);"></div>
+    <div class="orb-3d w-[340px] h-[340px] top-[24%] right-[14%] opacity-60"
+         style="background: radial-gradient(circle at 30% 30%, #fde68a, #fef3c7 55%, transparent 78%);"></div>
+
+    <!-- 3D 懸浮幾何玻璃塊 -->
+    <div class="prism-3d w-40 h-40 top-[14%] right-[7%] rotate-12 opacity-65"></div>
+    <div class="prism-3d w-28 h-28 bottom-[18%] left-[6%] -rotate-12 opacity-60"></div>
+    <div class="prism-3d w-20 h-20 top-[64%] right-[22%] rotate-45 opacity-45"></div>
+  </div>
+
+  <!-- 螢幕閱讀器即時頁碼播報（集中單一 polite live region） -->
+  <div id="slide-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 主要 3D 簡報舞台 -->
+  <main class="stage-3d relative w-full h-full z-10" id="deck-stage">
+
+    <!-- ==================== 第 1 頁：主標題與主題介紹 ==================== -->
+    <section class="slide is-active" data-slide="0" aria-label="第 1 頁：開場與主題介紹">
+      <div class="w-full max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 anim-item">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-sky-100 text-sky-800 border border-sky-200 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            哲學系畢業專題口頭發表｜J ＋ L 主講
+          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-100/90 text-amber-800 border border-amber-200">
+            大標題目前狀態：主題未定（暫定）
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="anim-item space-y-2">
+              <p class="text-sm font-bold tracking-widest text-sky-600">INTERACTIVE PHILOSOPHY VISUAL NOVEL</p>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-tight">
+                《（主題未定）》
+              </h1>
+              <p class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600">
+                實作作品：《Pandora／潘朵拉的道德困境》
+              </p>
+            </div>
+
+            <div class="card-3d rounded-3xl p-6 space-y-3 anim-item tilt-card">
+              <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
+                為什麼把倫理學做成遊戲？課堂上我們習慣「旁觀」理論、評斷對錯；
+                但當你真的站進極端處境、背負身分與利害關係時，<span class="text-sky-700 font-bold">你的選擇還會一樣嗎？</span>
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold border border-sky-100">跨瀏覽器免安裝試玩</span>
+                <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-100">非善惡二分法</span>
+                <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-100">道德動機鏡像回溯</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div class="card-3d-accent rounded-3xl p-5 flex items-center justify-between anim-item tilt-card">
+              <div>
+                <p class="text-xs font-bold text-sky-700 uppercase tracking-wider">Perspective Roles</p>
+                <p class="text-lg font-bold text-slate-800 mt-0.5">截然不同的道德視角</p>
+                <p class="text-xs text-slate-500 mt-1">總監／退伍士兵／原住民公主／部落青年</p>
+              </div>
+              <div class="text-right">
+                <span class="text-4xl sm:text-5xl font-black text-sky-600 tabular-nums counter" data-target="4">0</span>
+                <span class="text-sm font-bold text-sky-700 ml-1">位</span>
+              </div>
+            </div>
+
+            <div class="card-3d rounded-3xl p-5 flex items-center justify-between anim-item tilt-card">
+              <div>
+                <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Ethical Dilemmas</p>
+                <p class="text-lg font-bold text-slate-800 mt-0.5">無標準答案的關鍵抉擇</p>
+                <p class="text-xs text-slate-500 mt-1">全程紀錄，並於終局並排檢視</p>
+              </div>
+              <div class="text-right">
+                <span class="text-4xl sm:text-5xl font-black text-emerald-600 tabular-nums counter" data-target="8">0</span>
+                <span class="text-sm font-bold text-emerald-700 ml-1">道</span>
+              </div>
+            </div>
+
+            <div class="card-3d rounded-3xl p-5 flex items-center justify-between anim-item tilt-card">
+              <div>
+                <p class="text-xs font-bold text-amber-700 uppercase tracking-wider">Normative Frameworks</p>
+                <p class="text-lg font-bold text-slate-800 mt-0.5">對話的規範倫理理論</p>
+                <p class="text-xs text-slate-500 mt-1">效益、義務、存在主義、德行、關係文化</p>
+              </div>
+              <div class="text-right">
+                <span class="text-4xl sm:text-5xl font-black text-amber-600 tabular-nums counter" data-target="5">0</span>
+                <span class="text-sm font-bold text-amber-700 ml-1">套</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 頁：世界觀舞台與危機張力 ==================== -->
+    <section class="slide" data-slide="1" aria-label="第 2 頁：世界觀設定與背景張力">
+      <div class="w-full max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 anim-item">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-sky-600 uppercase">Worldbuilding &amp; Stakes</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">資源存續 × 生態家園的正面對撞</h2>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">L 主講世界觀背景</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="card-3d-accent rounded-3xl p-6 text-center anim-item tilt-card">
+            <p class="text-xs font-bold text-sky-700 tracking-wider uppercase">Distance to Earth</p>
+            <div class="my-3">
+              <span class="text-5xl font-black text-sky-600 tabular-nums counter" data-target="6">0</span>
+              <span class="text-lg font-bold text-sky-700 ml-1">光年</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">遙遠外星衛星「潘朵拉」，地底蘊藏高純度常溫超導礦石。</p>
+          </div>
+
+          <div class="card-3d rounded-3xl p-6 text-center anim-item tilt-card">
+            <p class="text-xs font-bold text-rose-700 tracking-wider uppercase">Earth Crisis</p>
+            <div class="my-3">
+              <span class="text-5xl font-black text-rose-600 tabular-nums counter" data-target="200">0</span>
+              <span class="text-lg font-bold text-rose-700 ml-1">億人</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">六光年外瀕死地球的電網等待礦石重啟，每秒都有人在失溫名單上喪命。</p>
+          </div>
+
+          <div class="card-3d rounded-3xl p-6 text-center anim-item tilt-card">
+            <p class="text-xs font-bold text-amber-700 tracking-wider uppercase">Diplomatic Countdown</p>
+            <div class="my-3">
+              <span class="text-5xl font-black text-amber-600 tabular-nums counter" data-target="90">0</span>
+              <span class="text-lg font-bold text-amber-700 ml-1">天</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">礦脈正上方是原住民世代棲居與生態神經網絡核心巨木，衝突一觸即發。</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-3d rounded-3xl p-6 anim-item tilt-card border-l-4 border-l-sky-500">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">人類文明的生存籌碼</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              航程耗時近六年、耗盡三大洲整年工業配額。受強磁場干擾無法側向鑽井，必須垂直開掘——這是一張無法退票的「生存支票」。
+            </p>
+          </div>
+          <div class="card-3d rounded-3xl p-6 anim-item tilt-card border-l-4 border-l-emerald-500">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">原住民與森林的共生秩序</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              巨木是整片大陸地底真菌神經網絡的核心節點。一旦摧毀，失去的不只是房屋與土地，而是整個族群與自然相連的生命網絡。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 頁：組員分工與跨媒介方法論 ==================== -->
+    <section class="slide" data-slide="2" aria-label="第 3 頁：組員分工與合作架構">
+      <div class="w-full max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 anim-item">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-teal-600 uppercase">Team Division &amp; Methodology</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">組員分工：雙軌同步，共同打磨哲學設計</h2>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">L ＋ J 各自說明分工</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- L 卡片 -->
+          <div class="lg:col-span-5 card-3d rounded-3xl p-6 space-y-4 anim-item tilt-card border-t-4 border-t-sky-500">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white font-black text-xl flex items-center justify-center shadow-md">L</div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">劇本內容與倫理架構</h3>
+                  <p class="text-xs text-sky-700 font-semibold">Narrative &amp; Ethical Theory</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-2xl font-black text-sky-600 tabular-nums counter" data-target="4">0</span>
+                <span class="text-xs font-bold text-slate-500 block">條主角故事線</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li class="flex gap-2.5"><span class="text-sky-600 font-bold">01</span><span>撰寫四位角色劇本，建構多方利害對立的戲劇張力。</span></li>
+              <li class="flex gap-2.5"><span class="text-sky-600 font-bold">02</span><span>規劃全作規範倫理學架構，避免落入廉價善惡二分。</span></li>
+              <li class="flex gap-2.5"><span class="text-sky-600 font-bold">03</span><span>確保每個選項都具備合理、誠實且能引發辯論的道德理由。</span></li>
+            </ul>
+          </div>
+
+          <!-- 中央交會指標 -->
+          <div class="lg:col-span-2 flex flex-col justify-center gap-3 anim-item">
+            <div class="card-3d-accent rounded-3xl p-4 text-center tilt-card">
+              <p class="text-xs font-bold text-teal-700">核心共識</p>
+              <div class="my-1.5">
+                <span class="text-3xl font-black text-teal-600 tabular-nums counter" data-target="100">0</span><span class="text-lg font-bold text-teal-600">%</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-snug">讓哲學問題從「互動機制」自己長出來，拒絕說教</p>
+            </div>
+            <div class="card-3d rounded-2xl p-3 text-center tilt-card">
+              <span class="text-2xl font-black text-slate-800 tabular-nums counter" data-target="2">0</span>
+              <p class="text-xs text-slate-500 font-semibold">人共同打磨對話節奏與倫理轉場</p>
+            </div>
+          </div>
+
+          <!-- J 卡片 -->
+          <div class="lg:col-span-5 card-3d rounded-3xl p-6 space-y-4 anim-item tilt-card border-t-4 border-t-emerald-500">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center shadow-md">J</div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">技術實作與道德鏡像系統</h3>
+                  <p class="text-xs text-emerald-700 font-semibold">Engine, Web &amp; Philosophical UX</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-2xl font-black text-emerald-600 tabular-nums counter" data-target="24">0</span>
+                <span class="text-xs font-bold text-slate-500 block">幕場景互動節點</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li class="flex gap-2.5"><span class="text-emerald-600 font-bold">01</span><span>Ren'Py 引擎邏輯開發，編譯 HTML5 / WebAssembly 與 GitHub Pages 自動部署。</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-600 font-bold">02</span><span>像素立繪與概念美術整合、介面設計與網頁載入效能優化。</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-600 font-bold">03</span><span>設計選擇紀錄追蹤與「延遲貼標籤」終局道德回溯機制，並共同參與章節哲學討論。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 頁：四位視角者倫理地圖 ==================== -->
+    <section class="slide" data-slide="3" aria-label="第 4 頁：四位視角者的倫理困境總覽">
+      <div class="w-full max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 anim-item">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-sky-600 uppercase">Four Ethical Perspectives</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">同一場衝突，四種截然不同的身分鏡像</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="card-3d px-4 py-2 rounded-2xl flex items-baseline gap-1.5">
+              <span class="text-xs font-bold text-slate-500">總計視角</span>
+              <span class="text-2xl font-black text-sky-600 tabular-nums counter" data-target="4">0</span>
+              <span class="text-xs font-bold text-slate-500">章｜</span>
+              <span class="text-2xl font-black text-emerald-600 tabular-nums counter" data-target="8">0</span>
+              <span class="text-xs font-bold text-slate-500">核心抉擇</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-3d rounded-3xl p-5 flex flex-col justify-between anim-item tilt-card border-t-4 border-t-sky-500">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800">CH 01</span>
+                <span class="text-xs font-bold text-slate-400">J 導讀</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900">企業開發總監</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">背負三大洲配額的高層決策者：90 天緩衝與最後一小時撤離通牒。</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <span class="text-xs font-bold text-sky-700">效益主義 × 義務論 × 德行／仁愛</span>
+            </div>
+          </div>
+
+          <div class="card-3d rounded-3xl p-5 flex flex-col justify-between anim-item tilt-card border-t-4 border-t-amber-500">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">CH 02</span>
+                <span class="text-xs font-bold text-slate-400">L 導讀</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900">退伍士兵</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">失去雙腿的底層士兵：為站立與亡兄遺願潛入，並在行動必然中追問自我。</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <span class="text-xs font-bold text-amber-700">存在主義的自我選擇與責任</span>
+            </div>
+          </div>
+
+          <div class="card-3d rounded-3xl p-5 flex flex-col justify-between anim-item tilt-card border-t-4 border-t-emerald-500">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">CH 03</span>
+                <span class="text-xs font-bold text-slate-400">L 導讀</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900">原住民公主</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">部族領導者：在原則守護與族人安危的撕裂之間，重新理解什麼是勇氣。</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <span class="text-xs font-bold text-emerald-700">亞里斯多德德行與實踐智慧</span>
+            </div>
+          </div>
+
+          <div class="card-3d rounded-3xl p-5 flex flex-col justify-between anim-item tilt-card border-t-4 border-t-orange-400">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800">CH 04</span>
+                <span class="text-xs font-bold text-slate-400">J 導讀</span>
+              </div>
+              <h3 class="text-xl font-black text-slate-900">部落青年</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">平民哥哥：妹妹病重缺藥，人類以醫療換基地——改變傳統究竟是背叛還是守護？</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <span class="text-xs font-bold text-orange-700">關係倫理 × 文化倫理</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 5 頁：第一、二章深入解析 ==================== -->
+    <section class="slide" data-slide="4" aria-label="第 5 頁：第一與第二章倫理拆解">
+      <div class="w-full max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 anim-item">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-sky-600 uppercase">Deep Dive · Chapters 1 &amp; 2</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">同行為不同動機 × 必然行動下的存在抉擇</h2>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">J 講第一章 ｜ L 講第二章</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 第一章 -->
+          <div class="card-3d rounded-3xl p-6 space-y-4 anim-item tilt-card border-l-4 border-l-sky-500">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-black text-slate-900">第一章：企業開發總監</h3>
+              <div class="text-right">
+                <span class="text-3xl font-black text-sky-600 tabular-nums counter" data-target="4">0</span>
+                <span class="text-xs font-bold text-slate-500 ml-0.5">種動機分歧</span>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              同一項指令（給予 90 天外交期／空襲前一小時撤離），我們刻意設計了四套完全不同的心理理由，測試倫理評價的重心：
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-2xl bg-sky-50/90 border border-sky-100">
+                <p class="font-bold text-sky-800">效益主義</p>
+                <p class="text-slate-600 mt-0.5">以 200 億人生存與最低戰爭成本計算。</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-indigo-50/90 border border-indigo-100">
+                <p class="font-bold text-indigo-800">義務論</p>
+                <p class="text-slate-600 mt-0.5">恪守合約職責與保護平民交戰守則。</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-teal-50/90 border border-teal-100">
+                <p class="font-bold text-teal-800">德行倫理</p>
+                <p class="text-slate-600 mt-0.5">身處殘酷體制仍守住做人與領袖底線。</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-100">
+                <p class="font-bold text-amber-800">仁愛與寬容</p>
+                <p class="text-slate-600 mt-0.5">出於對無辜老弱生命之憐憫而留生機。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 第二章 -->
+          <div class="card-3d rounded-3xl p-6 space-y-4 anim-item tilt-card border-l-4 border-l-amber-500">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-black text-slate-900">第二章：退伍士兵</h3>
+              <div class="text-right">
+                <span class="text-3xl font-black text-amber-600 tabular-nums counter" data-target="1">0</span>
+                <span class="text-xs font-bold text-slate-500 ml-0.5">個必然行動</span>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              從重訓室的雙腿誘惑到三個月共生洗禮，在制度與肉體條件夾縫中凸顯<span class="font-bold text-amber-700">存在主義式的選擇與責任</span>：
+            </p>
+            <div class="space-y-3">
+              <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-100">
+                <p class="text-sm font-bold text-amber-900">為什麼刻意拿掉「要不要叛變」的選項？</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  在劇情推進下，叛變已成必然。玩家真正要回答的，是「當我選擇成為與弱者並肩的人，支撐我拋下雙腿契約的內在準則是什麼？」
+                </p>
+              </div>
+              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs sm:text-sm">
+                <span class="font-semibold text-slate-700">內在張力：換回真實雙腿 vs 守護靈魂完整</span>
+                <span class="font-black text-amber-700 tabular-nums"><span class="counter" data-target="2">0</span> 道關鍵抉擇</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 6 頁：第三、四章深入解析 ==================== -->
+    <section class="slide" data-slide="5" aria-label="第 6 頁：第三與第四章倫理拆解">
+      <div class="w-full max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 anim-item">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-emerald-600 uppercase">Deep Dive · Chapters 3 &amp; 4</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">實踐智慧的重量 × 傳統與現實的代價</h2>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">L 講第三章 ｜ J 講第四章</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 第三章 -->
+          <div class="card-3d rounded-3xl p-6 space-y-4 anim-item tilt-card border-l-4 border-l-emerald-500">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-black text-slate-900">第三章：原住民公主</h3>
+              <div class="text-right">
+                <span class="text-3xl font-black text-emerald-600 tabular-nums counter" data-target="4">0</span>
+                <span class="text-xs font-bold text-slate-500 ml-0.5">幕戲劇結構</span>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              核心對應<span class="font-bold text-emerald-700">亞里斯多德德行倫理：勇氣與實踐智慧（Phronesis）</span>。
+            </p>
+            <div class="p-4 rounded-2xl bg-emerald-50/90 border border-emerald-100 space-y-2">
+              <p class="text-sm font-bold text-emerald-900">領導者的兩難：原則 vs 族人性命</p>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                透過與父親（酋長）的對話點出：實踐智慧並非一個永遠正確的「安全中間選項」，而是在具體情境下判斷何時堅持、何時等待，並願意承認自己的決定必有代價。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800">拒絕非魯莽即怯懦</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-800">承擔領導代價</span>
+            </div>
+          </div>
+
+          <!-- 第四章 -->
+          <div class="card-3d rounded-3xl p-6 space-y-4 anim-item tilt-card border-l-4 border-l-orange-400">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-black text-slate-900">第四章：部落青年</h3>
+              <div class="text-right">
+                <span class="text-3xl font-black text-orange-500 tabular-nums counter" data-target="3">0</span>
+                <span class="text-xs font-bold text-slate-500 ml-0.5">種真實代價</span>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              核心詰問：<span class="font-bold text-orange-700">當傳統無法解決當代生存與醫療需求時，改變傳統是背叛還是另一種守護？</span>
+            </p>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-orange-50/90 border border-orange-100 flex justify-between items-center">
+                <span class="font-bold text-orange-900">若支持合作換醫療</span>
+                <span class="text-slate-600">人類隨即試圖擴大林緣開採範圍</span>
+              </div>
+              <div class="p-3 rounded-xl bg-orange-50/90 border border-orange-100 flex justify-between items-center">
+                <span class="font-bold text-orange-900">若堅決反對合作</span>
+                <span class="text-slate-600">守住疆界，但妹妹高燒依舊無解</span>
+              </div>
+              <div class="p-3 rounded-xl bg-orange-50/90 border border-orange-100 flex justify-between items-center">
+                <span class="font-bold text-orange-900">若採有限度合作</span>
+                <span class="text-slate-600">條約字句與範圍解釋摩擦浮現</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 7 頁：技術設計如何服務哲學思辨 ==================== -->
+    <section class="slide" data-slide="6" aria-label="第 7 頁：技術實作與道德鏡像設計">
+      <div class="w-full max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 anim-item">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-teal-600 uppercase">Engineering Meets Philosophy</p>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">技術設計如何服務哲學思辨？</h2>
+          </div>
+          <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 border border-teal-200">J 主講技術與哲學 UX</span>
+        </div>
+
+        <!-- 數據成果列 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="card-3d-accent rounded-3xl p-5 flex items-center justify-between anim-item tilt-card">
+            <div>
+              <p class="text-xs font-bold text-sky-700">網頁首載封包瘦身</p>
+              <p class="text-xs text-slate-500 mt-1">38 MB → 6.9 MB（WebP＋思源字型）</p>
+            </div>
+            <div class="text-right">
+              <span class="text-4xl font-black text-sky-600 tabular-nums counter" data-target="82">0</span><span class="text-xl font-black text-sky-600">%</span>
+            </div>
+          </div>
+
+          <div class="card-3d rounded-3xl p-5 flex items-center justify-between anim-item tilt-card">
+            <div>
+              <p class="text-xs font-bold text-emerald-700">開發者四欄快速跳轉</p>
+              <p class="text-xs text-slate-500 mt-1">一～四章獨立並排，一鍵直達任一節點</p>
+            </div>
+            <div class="text-right">
+              <span class="text-4xl font-black text-emerald-600 tabular-nums counter" data-target="24">0</span><span class="text-sm font-bold text-emerald-700 ml-1">節點</span>
+            </div>
+          </div>
+
+          <div class="card-3d rounded-3xl p-5 flex items-center justify-between anim-item tilt-card">
+            <div>
+              <p class="text-xs font-bold text-amber-700">終局跨角色選擇回顧</p>
+              <p class="text-xs text-slate-500 mt-1">四章選擇一次攤開，再進入理論對照</p>
+            </div>
+            <div class="text-right">
+              <span class="text-4xl font-black text-amber-600 tabular-nums counter" data-target="8">0</span><span class="text-sm font-bold text-amber-700 ml-1">題彙整</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 兩大機制亮點 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-3d rounded-3xl p-6 space-y-2.5 anim-item tilt-card">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full">設計策略 01</div>
+            <h3 class="text-xl font-bold text-slate-900">「延遲貼標籤」與道德鏡像機制</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              我們刻意移除了章中「你的道德動機是某某主義」標籤——因為太早貼標籤會讓玩家開始「角色扮演某學派」，失去當下掙扎的道德直覺。改為每章僅重現原話選項，直到終局才一次攤開全部 8 道決定對照五套倫理學。
+            </p>
+          </div>
+
+          <div class="card-3d rounded-3xl p-6 space-y-2.5 anim-item tilt-card">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">設計策略 02</div>
+            <h3 class="text-xl font-bold text-slate-900">視聽減法與概念美術敘事</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              精簡冗長旁白，讓環境氣氛（地球空污、清晨部落獵具與藥草、夜間林緣探照燈）由概念美術圖片直接傳達，把對話框完全留給倫理衝突本身，搭配 HTML5/WASM 免安裝直連與跨平台單一典藏打包。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 8 頁：主題核心收束與試玩邀請 ==================== -->
+    <section class="slide" data-slide="7" aria-label="第 8 頁：主題核心總結與結尾">
+      <div class="w-full max-w-5xl mx-auto space-y-6 text-center">
+        <div class="anim-item">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">
+            Conclusion · L ＋ J 結尾收束
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3 leading-tight">
+            這是一面檢視「決定方式」的倫理鏡子
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+          <div class="card-3d rounded-3xl p-5 anim-item tilt-card">
+            <div class="text-2xl font-black text-sky-600 tabular-nums mb-1">Q<span class="counter" data-target="1">0</span></div>
+            <p class="text-sm sm:text-base font-bold text-slate-800">在四位角色中，你的選擇是否傾向同一套倫理學？</p>
+          </div>
+          <div class="card-3d rounded-3xl p-5 anim-item tilt-card">
+            <div class="text-2xl font-black text-teal-600 tabular-nums mb-1">Q<span class="counter" data-target="2">0</span></div>
+            <p class="text-sm sm:text-base font-bold text-slate-800">換了身分與利害關係，判斷標準是否跟著改變？</p>
+          </div>
+          <div class="card-3d rounded-3xl p-5 anim-item tilt-card">
+            <div class="text-2xl font-black text-emerald-600 tabular-nums mb-1">Q<span class="counter" data-target="3">0</span></div>
+            <p class="text-sm sm:text-base font-bold text-slate-800">你行動背後的道德動機，是否始終保持一致？</p>
+          </div>
+        </div>
+
+        <div class="card-3d-accent rounded-3xl p-7 anim-item tilt-card space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-100 px-3.5 py-1 rounded-full">
+            標準答案數量：<span class="tabular-nums counter font-black" data-target="0">0</span> 個
+          </div>
+          <blockquote class="text-xl sm:text-2xl font-black text-slate-900 leading-relaxed">
+            「不論是一致或不一致，看見自己做決定的方式，<br class="hidden sm:inline">才是這場遊戲真正想帶給你的故事。」
+          </blockquote>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <a href="https://jasper1003.github.io/PhilosophyFinalProject/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-teal-600 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-transform hover:-translate-y-0.5">
+              <span>前往線上試玩體驗《Pandora》</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span class="text-xs text-slate-500 font-medium">謝謝各位老師與同學聆聽，歡迎指教與提問！</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部極簡導覽進度條與頁碼 -->
+  <nav aria-label="簡報頁面導覽"
+       class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[min(92vw,720px)] px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-white/95 shadow-[0_10px_30px_-10px_rgba(15,37,55,0.14)] flex items-center gap-4">
+    <button type="button" id="btn-prev" aria-label="上一頁"
+            class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-600 hover:bg-sky-100 hover:text-sky-700 disabled:opacity-30 disabled:pointer-events-none transition-colors font-bold text-sm">
+      ←
+    </button>
+
+    <div class="flex-1 h-1.5 rounded-full bg-slate-200/80 overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" id="progress-bar-wrap">
+      <div id="progress-fill" class="h-full rounded-full bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 w-[12.5%]"></div>
+    </div>
+
+    <div class="text-xs sm:text-sm font-extrabold tracking-wider text-slate-700 tabular-nums min-w-[54px] text-center" id="page-indicator">
+      01 / 08
+    </div>
+
+    <button type="button" id="btn-next" aria-label="下一頁"
+            class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-600 hover:bg-sky-100 hover:text-sky-700 disabled:opacity-30 disabled:pointer-events-none transition-colors font-bold text-sm">
+      →
+    </button>
+  </nav>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const progressFill = document.getElementById('progress-fill');
+      const progressWrap = document.getElementById('progress-bar-wrap');
+      const pageIndicator = document.getElementById('page-indicator');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const announcer = document.getElementById('slide-announcer');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let currentIndex = 0;
+      let isAnimating = false;
+
+      // 背景 3D 幾何物件持續漂浮動畫（尊重使用者減少動態偏好）
+      const floatEls = Array.from(document.querySelectorAll('.orb-3d, .prism-3d'));
+      if (!prefersReducedMotion.matches) {
+        floatEls.forEach((el, idx) => {
+          gsap.to(el, {
+            y: idx % 2 === 0 ? -22 : 20,
+            x: idx % 3 === 0 ? 16 : -14,
+            rotateX: (idx % 2 === 0 ? 12 : -10),
+            rotateY: (idx % 2 === 0 ? -14 : 12),
+            duration: 5 + idx * 0.9,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+        });
+
+        // 滑鼠微幅 3D 卡片跟隨傾斜互動
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const rect = card.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            gsap.to(card, {
+              rotateY: nx * 8,
+              rotateX: -ny * 7,
+              translateZ: 12,
+              duration: 0.35,
+              ease: 'power2.out',
+              overwrite: 'auto'
+            });
+          });
+          card.addEventListener('pointerleave', () => {
+            gsap.to(card, {
+              rotateY: 0,
+              rotateX: 0,
+              translateZ: 0,
+              duration: 0.55,
+              ease: 'elastic.out(1, 0.65)',
+              overwrite: 'auto'
+            });
+          });
+        });
+      }
+
+      function animateCounters(slideEl) {
+        const counters = slideEl.querySelectorAll('.counter');
+        counters.forEach((counterEl) => {
+          const target = Number(counterEl.dataset.target || 0);
+          if (prefersReducedMotion.matches) {
+            counterEl.textContent = String(target);
+            return;
+          }
+          const state = { val: 0 };
+          counterEl.textContent = '0';
+          gsap.to(state, {
+            val: target,
+            duration: target >= 100 ? 1.15 : 0.9,
+            delay: 0.18,
+            ease: 'power3.out',
+            onUpdate: () => {
+              counterEl.textContent = String(Math.round(state.val));
+            }
+          });
+        });
+      }
+
+      function animateSlideIn(slideEl, direction) {
+        const items = slideEl.querySelectorAll('.anim-item');
+        if (prefersReducedMotion.matches) {
+          gsap.set(slideEl, { clearProps: 'all', opacity: 1 });
+          gsap.set(items, { clearProps: 'all', opacity: 1 });
+          animateCounters(slideEl);
+          isAnimating = false;
+          return;
+        }
+
+        gsap.killTweensOf([slideEl, ...items]);
+        isAnimating = false;
+
+        // 外層 3D 透視進場（沿導覽方向平移 + 3D 旋轉角度收正）
+        gsap.fromTo(
+          slideEl,
+          {
+            opacity: 0,
+            x: direction * 90,
+            z: -140,
+            rotateY: direction * 10
+          },
+          {
+            opacity: 1,
+            x: 0,
+            z: 0,
+            rotateY: 0,
+            duration: 0.62,
+            ease: 'power3.out'
+          }
+        );
+
+        // 卡片與文字錯落進場（Staggered Fade-in & Slide-up 物理彈性）
+        gsap.fromTo(
+          items,
+          { y: 42, scale: 0.95, rotateX: -10 },
+          {
+            y: 0,
+            scale: 1,
+            rotateX: 0,
+            duration: 0.82,
+            stagger: 0.085,
+            ease: 'back.out(1.45)',
+            clearProps: 'transform'
+          }
+        );
+
+        // 透明度分開以平順曲線動畫，避免彈性過衝閃爍
+        gsap.fromTo(
+          items,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.48, stagger: 0.085, ease: 'power2.out' }
+        );
+
+        animateCounters(slideEl);
+      }
+
+      function updateChrome(index) {
+        const currentNum = index + 1;
+        const pct = (currentNum / total) * 100;
+        const pad = (n) => String(n).padStart(2, '0');
+        pageIndicator.textContent = `${pad(currentNum)} / ${pad(total)}`;
+        btnPrev.disabled = index === 0;
+        btnNext.disabled = index === total - 1;
+        progressWrap.setAttribute('aria-valuenow', String(currentNum));
+        announcer.textContent = slides[index].getAttribute('aria-label') || `第 ${currentNum} 頁，共 ${total} 頁`;
+
+        gsap.to(progressFill, {
+          width: `${pct}%`,
+          duration: prefersReducedMotion.matches ? 0 : 0.45,
+          ease: 'power3.out'
+        });
+      }
+
+      function goToSlide(nextIndex) {
+        if (nextIndex < 0 || nextIndex >= total || nextIndex === currentIndex || isAnimating) {
+          return;
+        }
+        const prevSlide = slides[currentIndex];
+        const nextSlide = slides[nextIndex];
+        const direction = nextIndex > currentIndex ? 1 : -1;
+
+        currentIndex = nextIndex;
+        updateChrome(currentIndex);
+
+        if (prefersReducedMotion.matches) {
+          prevSlide.classList.remove('is-active');
+          nextSlide.classList.add('is-active');
+          animateSlideIn(nextSlide, direction);
+          return;
+        }
+
+        isAnimating = true;
+        gsap.killTweensOf([prevSlide, nextSlide]);
+
+        gsap.to(prevSlide, {
+          opacity: 0,
+          x: -direction * 80,
+          z: -120,
+          rotateY: -direction * 9,
+          duration: 0.28,
+          ease: 'power2.in',
+          onComplete: () => {
+            prevSlide.classList.remove('is-active');
+            gsap.set(prevSlide, { clearProps: 'transform,opacity' });
+            nextSlide.classList.add('is-active');
+            animateSlideIn(nextSlide, direction);
+          }
+        });
+      }
+
+      btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === ' ' && e.target.closest('button, a')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(total - 1);
+        }
+      });
+
+      // 初始化首頁進場與 Counter 動畫
+      updateChrome(0);
+      animateSlideIn(slides[0], 1);
+    })();
+  </script>
+</body>
+</html>
