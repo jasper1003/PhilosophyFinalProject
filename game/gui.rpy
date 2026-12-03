@@ -63,6 +63,8 @@ define gui.name_text_font = "SourceHanSerifTCLite.ttf"
 ## 介面按鈕字型
 define gui.interface_text_font = "SourceHanSerifTCLite.ttf"
 
+## 系統與錯誤畫面字型已於 tl/None/common.rpym 設定為 SourceHanSerifTCLite.ttf
+
 ## 正常對話文字的大小
 define gui.text_size = 26
 

@@ -166,6 +166,11 @@ init python:
     build.classify('**/.**', None)
     build.classify('**/#**', None)
     build.classify('**/thumbs.db', None)
+    build.classify('dist/**', None)
+    build.classify('**.zip', None)
+    build.classify('**.docx', None)
+    build.classify('Pandora_畢業專題互動簡報.html', None)
+    build.classify('deploy.sh', None)
 
     ## 要歸檔文件，請將其分類為 'archive' 。
 
